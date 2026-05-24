@@ -1,0 +1,27 @@
+{
+  "schema": "https://humanswith.ai/trust-manifest/v1",
+  "name": "agent-failure-loop-breaker",
+  "owner": "g-shevchenko",
+  "brand": "Humanswith.ai",
+  "requires_api_keys": false,
+  "requires_sudo": false,
+  "runtime_network": "none",
+  "installer_network": "none after clone",
+  "writes": [
+    ".claude/skills/failure-loop-breaker/SKILL.md",
+    ".codex/skills/failure-loop-breaker/SKILL.md",
+    ".cursor/rules/failure-loop-breaker.mdc",
+    ".windsurf/rules/failure-loop-breaker.md",
+    "docs/agent-failure-loop-breaker.md",
+    "AGENTS.md"
+  ],
+  "forbidden": [
+    "private keys",
+    "bearer tokens",
+    "private repo paths",
+    "raw screenshots",
+    "raw traces",
+    "customer data"
+  ]
+}
+

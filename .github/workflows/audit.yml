@@ -1,0 +1,24 @@
+name: audit
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install ripgrep
+        run: sudo apt-get update && sudo apt-get install -y ripgrep
+      - name: Preinstall check
+        run: bash scripts/agent-preinstall-check.sh
+      - name: Doctor
+        run: node scripts/doctor.mjs
+      - name: Dry-run install
+        run: bash install.sh --target /tmp/failure-loop-breaker-smoke --dry-run
+
